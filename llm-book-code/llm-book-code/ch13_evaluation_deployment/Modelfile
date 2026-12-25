@@ -1,0 +1,8 @@
+# Ollama recipe for your fine-tuned model (Chapter 13.4)
+#   ollama create novamart-bot -f ch13_evaluation_deployment/Modelfile
+#   ollama run novamart-bot "Do you deliver to Sylhet?"
+# Ollama reads the chat template stored inside the GGUF file, so no TEMPLATE block is needed.
+FROM ../outputs/gguf/qwen3b-Q4_K_M.gguf
+PARAMETER temperature 0.3
+PARAMETER num_ctx 4096
+SYSTEM """You are NovaMart's friendly customer support assistant. Answer clearly and briefly using NovaMart's policies. If you don't know, say so and offer to connect the customer with a human agent."""

@@ -1,0 +1,65 @@
+# QLoRA fine-tuning config — Qwen2.5-3B on an 8 GB NVIDIA GPU (RTX 3060 Ti / 4060 / 3070)
+# Every script reads this file:  python ch12_qlora_custom_dataset/<script>.py --config ch12_qlora_custom_dataset/configs/qwen2.5-3b_8gb.yaml
+
+project_name: novamart-support-bot
+
+model:
+  # Any Hugging Face causal LM with a chat template works. Good options:
+  #   Qwen/Qwen2.5-0.5B-Instruct   (fastest, for testing; ~3 GB)
+  #   Qwen/Qwen2.5-1.5B-Instruct   (quick experiments; ~4-5 GB)
+  #   Qwen/Qwen2.5-3B-Instruct     (good quality on 8 GB cards; ~6-7 GB)
+  #   Qwen/Qwen2.5-7B-Instruct     (best quality on 12 GB cards; ~9-11 GB at batch 1, seq 512)
+  # Check memory first: python ch08_training_deep_dive/memory_calculator.py --gpu_gb 12
+  base_model: Qwen/Qwen2.5-3B-Instruct
+  trust_remote_code: false
+
+quantization:            # This is the "Q" in QLoRA
+  load_in_4bit: true
+  bnb_4bit_quant_type: nf4         # NormalFloat4 — best for normally distributed weights
+  bnb_4bit_use_double_quant: true  # quantize the quantization constants too (~0.4 bit/param saved)
+  compute_dtype: auto              # auto = bfloat16 on Ampere+ GPUs, float16 on older GPUs (GTX 16xx, RTX 20xx)
+
+lora:
+  r: 16                  # adapter rank: 8 (tiny) · 16 (default) · 32-64 (more capacity)
+  alpha: 32              # scaling; rule of thumb alpha = 2 * r
+  dropout: 0.05
+  target_modules: all-linear   # adapt every linear layer (q,k,v,o,gate,up,down)
+
+data:
+  raw_file: data/novamart_support.csv
+  processed_dir: outputs/qwen3b/data
+  system_prompt: >-
+    You are NovaMart's friendly customer support assistant. Answer clearly and
+    briefly using NovaMart's policies. If you don't know, say so and offer to
+    connect the customer with a human agent.
+  val_ratio: 0.1
+  test_ratio: 0.1
+  seed: 42
+
+training:
+  output_dir: outputs/qwen3b/adapter
+  num_train_epochs: 3
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8     # effective batch = 2 x 8 = 16
+  learning_rate: 2.0e-4              # LoRA likes a higher LR than full fine-tuning
+  lr_scheduler_type: cosine
+  warmup_steps: 0.05                 # float < 1 = ratio of total steps
+  weight_decay: 0.0
+  max_length: 768
+  logging_steps: 2
+  eval_strategy: epoch               # "epoch" for small datasets; "steps" (+ eval_steps/save_steps) for big ones
+  eval_steps: 50
+  save_steps: 50
+  save_total_limit: 2
+  gradient_checkpointing: true
+  optim: paged_adamw_8bit            # paged 8-bit optimizer from the QLoRA paper
+  seed: 42
+  report_to: none                    # set to "wandb" or "tensorboard" to track runs
+
+evaluation:
+  results_dir: outputs/qwen3b/eval
+  max_new_tokens: 200
+  temperature: 0.0                   # greedy decoding for reproducible scores
+
+export:
+  merged_dir: outputs/qwen3b/merged

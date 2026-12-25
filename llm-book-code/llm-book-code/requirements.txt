@@ -1,0 +1,27 @@
+# 1) Install PyTorch FIRST with CUDA support — copy the exact command from
+#    https://pytorch.org/get-started/locally/  (choose: Stable, your OS, Pip, Python, CUDA).
+#    Linux: plain `pip install torch` already includes CUDA. Windows needs the --index-url command.
+# 2) Then:  pip install -r requirements.txt
+# 3) Check: python setup/check_env.py
+# Versions tested for the book (December 2026):
+numpy
+matplotlib
+pandas
+pyyaml
+tabulate
+transformers==5.27.1
+peft==0.22.0
+trl==1.20.0
+datasets>=4.0
+accelerate>=1.10
+bitsandbytes==0.51.0      # 4-bit/8-bit quantization; Windows and Linux wheels available
+gradio>=5.0               # web demo (Chapter 12)
+# Part IV (Chapters 15-18)
+sentence-transformers==6.3.0
+faiss-cpu==1.16.1
+fastapi==0.168.3
+uvicorn==0.58.0
+httpx>=0.28
+pydantic>=2.10
+mcp==2.4.0
+pytest

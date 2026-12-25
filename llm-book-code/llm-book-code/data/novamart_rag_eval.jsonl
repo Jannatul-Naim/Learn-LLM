@@ -1,0 +1,36 @@
+{"question": "How much is delivery inside Dhaka?", "relevant": ["01_delivery#delivery-charges"], "answer": "60 Taka; free for orders of 2,000 Taka or more."}
+{"question": "I live in Rangpur, when will my parcel come?", "relevant": ["01_delivery#delivery-time"], "answer": "Outside Dhaka delivery takes 3-5 working days (remote areas up to 7)."}
+{"question": "Can you send my order to Kolkata?", "relevant": ["01_delivery#delivery-areas"], "answer": "No, NovaMart only delivers inside Bangladesh."}
+{"question": "Is there an extra fee for a fridge?", "relevant": ["01_delivery#delivery-charges"], "answer": "Yes, items over 15 kg have an extra 300 Taka handling fee."}
+{"question": "Will my order come on Friday?", "relevant": ["01_delivery#friday-and-holidays"], "answer": "No, couriers don't deliver on Fridays or government holidays."}
+{"question": "Can I collect the order myself from the shop?", "relevant": ["01_delivery#store-pickup"], "answer": "Yes, choose Store Pickup; free, ready within 24 hours at Bashundhara City; bring order number and photo ID."}
+{"question": "The courier lost my package. What now?", "relevant": ["01_delivery#late-or-missing-deliveries"], "answer": "We send a replacement or a full refund, your choice."}
+{"question": "Which mobile wallets do you take?", "relevant": ["02_payments#accepted-payment-methods"], "answer": "bKash, Nagad and Rocket."}
+{"question": "I want to pay cash for a 35,000 taka TV", "relevant": ["02_payments#cash-on-delivery"], "answer": "Not possible: COD is limited to 20,000 Taka; pay in advance or use EMI."}
+{"question": "Can I pay by card when the delivery man arrives?", "relevant": ["02_payments#cash-on-delivery"], "answer": "No, the delivery person cannot accept card payments at the door."}
+{"question": "Which banks give zero percent installments?", "relevant": ["02_payments#emi-installments"], "answer": "BRAC Bank, City Bank, EBL and Dutch-Bangla Bank credit cards, orders of 5,000 Taka or more."}
+{"question": "Is 12 month EMI free?", "relevant": ["02_payments#emi-installments"], "answer": "No, 12-month EMI has a 4% bank processing fee."}
+{"question": "Money was cut from bKash but the order failed", "relevant": ["02_payments#failed-or-duplicate-payments"], "answer": "It is reversed automatically within 3-5 working days; otherwise send the transaction ID to support."}
+{"question": "Someone from NovaMart asked for my PIN on the phone", "relevant": ["02_payments#payment-security"], "answer": "Don't share it; NovaMart never asks for OTP, PIN or password; it's a scam."}
+{"question": "How many days do I have to send something back?", "relevant": ["03_returns_refunds#return-window"], "answer": "7 days from delivery."}
+{"question": "Can I return headphones I already opened?", "relevant": ["03_returns_refunds#non-returnable-items"], "answer": "No, opened earphones/headphones can't be returned unless faulty or damaged."}
+{"question": "Do I pay for the return pickup?", "relevant": ["03_returns_refunds#how-to-return"], "answer": "No, return pickup is free."}
+{"question": "My cash on delivery order was refunded, where does the money go?", "relevant": ["03_returns_refunds#refunds"], "answer": "To a bKash or Nagad number of your choice."}
+{"question": "Why is my card refund not showing yet?", "relevant": ["03_returns_refunds#refunds"], "answer": "Card refunds can take up to 10 extra working days depending on the bank."}
+{"question": "The shoes are too small, can I get a bigger size?", "relevant": ["03_returns_refunds#exchanges"], "answer": "Yes, exchange within 7 days if unworn with tags."}
+{"question": "How long is the warranty on a power bank?", "relevant": ["04_warranty#warranty-periods"], "answer": "6 months."}
+{"question": "What does Care+ cost?", "relevant": ["04_warranty#warranty-periods"], "answer": "8% of the product price for 1 extra year."}
+{"question": "My phone fell in water, is it covered?", "relevant": ["04_warranty#what-warranty-does-not-cover"], "answer": "No, liquid damage is not covered."}
+{"question": "My new laptop died on day 3", "relevant": ["04_warranty#dead-on-arrival-doa"], "answer": "Faulty within 7 days counts as dead on arrival: replaced with a new unit."}
+{"question": "How long do warranty repairs take?", "relevant": ["04_warranty#repair-time"], "answer": "7-15 working days."}
+{"question": "Can I change my address after the item has shipped?", "relevant": ["05_orders_account#changing-address-or-phone-number"], "answer": "Contact support; we will try to update the courier."}
+{"question": "If I delete my account do I lose my invoices?", "relevant": ["05_orders_account#deleting-an-account"], "answer": "Yes, deletion removes order history; download invoices first."}
+{"question": "Is your shop open on Tuesday?", "relevant": ["06_stores_contact#experience-center"], "answer": "No, the experience center is closed on Tuesdays."}
+{"question": "I need a Mushak invoice for my company", "relevant": ["06_stores_contact#corporate-and-bulk-orders"], "answer": "Email b2b@novamart.com.bd with your BIN number."}
+{"question": "Can I trade in my old phone online?", "relevant": ["06_stores_contact#old-phone-exchange"], "answer": "No, exchange is only in-store at the experience center."}
+{"question": "What's the maximum discount with WELCOME10?", "relevant": ["07_promotions#welcome-offer"], "answer": "300 Taka (10% off the first order)."}
+{"question": "Can I use two promo codes at once?", "relevant": ["07_promotions#using-promo-codes"], "answer": "No, only one promo code per order."}
+{"question": "How much is gift wrapping?", "relevant": ["07_promotions#gift-wrapping"], "answer": "50 Taka per order."}
+{"question": "What is the price of the iPhone 17 Pro?", "relevant": [], "answer": "UNANSWERABLE"}
+{"question": "Who is the CEO of NovaMart?", "relevant": [], "answer": "UNANSWERABLE"}
+{"question": "Do you sell medicine?", "relevant": [], "answer": "UNANSWERABLE"}
